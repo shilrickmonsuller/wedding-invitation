@@ -7,13 +7,14 @@
 <title>Shilrick &amp; Anna | Wedding Invitation · May 15, 2027</title>
 <meta name="description" content="Shilrick &amp; Anna are getting married! Saturday, May 15, 2027 · 2:30 PM · Country Village Hotel, Cagayan de Oro City. View the details and kindly RSVP.">
 
-<!-- Link preview for Messenger, Facebook and Viber.
-     After publishing on GitHub Pages, replace YOUR-USERNAME/YOUR-REPO with your real site address. -->
+<!-- Link preview for Messenger, Facebook and Viber. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shilrick &amp; Anna · May 15, 2027">
 <meta property="og:description" content="You're invited to our wedding at Country Village Hotel, Cagayan de Oro City. Tap to view the invitation and RSVP.">
-<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/assets/wedding-bouquet.png">
-<meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+<meta property="og:image" content="https://shilrickannagrace.adaywithjesus.uk/assets/og-image.png">
+<meta property="og:url" content="https://shilrickannagrace.adaywithjesus.uk/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -80,18 +81,37 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
   .links a:hover,.links a.active{border-color:var(--latte)}
 }
 
-/* ================= Opening curtain ================= */
+/* ================= Opening: bouquet bloom ================= */
 .no-js .overlay{display:none}
-.overlay{position:fixed;inset:0;z-index:100;background:#21110d;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
-.curtain{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#28130e 0,#533025 8%,#381b16 17%,#704637 25%,#321812 34%);transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
-.curtain.left{left:0}.curtain.right{right:0}
-.overlay.open .left{transform:translateX(-105%)}
-.overlay.open .right{transform:translateX(105%)}
-.invite-card{position:relative;z-index:2;text-align:center;background:#f8efe2;border:1px solid #cba983;box-shadow:0 0 0 10px rgba(248,239,226,.18),0 30px 90px rgba(0,0,0,.55);padding:34px 26px;width:min(440px,100%);transition:opacity .7s}
-.invite-card img{width:140px;margin:6px auto}
-.invite-card h2{font:50px/1.1 'Great Vibes',cursive;margin:8px 0;color:var(--brown)}
-.invite-card .names-line{font:500 20px/1.4 'Cormorant Garamond',serif;color:var(--dark)}
-.overlay.open .invite-card{opacity:0;pointer-events:none}
+.overlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;overflow:hidden;color:var(--brown);background:radial-gradient(ellipse at 50% 45%,#fffaf3 0%,#f6ebdc 55%,#e6d3bb 100%);transition:opacity 1.1s ease,visibility 0s 1.1s}
+.overlay.fade{opacity:0;pointer-events:none}
+.o-eyebrow{margin:0;font:500 12px/1.4 'DM Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mocha);transition:opacity .6s}
+.o-names{margin:.15em 0 .3em;font:clamp(2.6rem,12vw,3.8rem)/1.05 'Great Vibes',cursive;color:var(--brown);transition:opacity .6s}
+.o-bq{position:relative;border:0;background:none;padding:0;cursor:pointer;animation:oFloat 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.o-bq:focus-visible{outline:2px solid var(--mocha);outline-offset:8px;border-radius:14px}
+.o-bq img{display:block;width:min(88vw,44vh,430px);width:min(88vw,44svh,430px);height:auto;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,opacity 1.5s ease,filter 1.5s ease;filter:drop-shadow(0 18px 16px rgba(87,53,40,.28))}
+.overlay.open .o-bq{animation:none}
+.overlay.open .o-bq img{transform:scale(2.1) rotate(5deg);opacity:0;filter:blur(8px);transition:transform 1.6s cubic-bezier(.4,0,.2,1),opacity 1.4s ease .1s,filter 1.4s ease}
+.o-cap{margin:.9rem 0 0;font:italic 500 1.4rem/1.3 'Cormorant Garamond',serif;transition:opacity .6s}
+.o-hint{margin:.5rem 0 0;font:500 12px/1.4 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha);animation:oBlink 2.2s ease-in-out infinite;transition:opacity .4s}
+.overlay.open .o-eyebrow,.overlay.open .o-names,.overlay.open .o-cap,.overlay.open .o-hint{opacity:0}
+#oPetals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.op{position:absolute;border-radius:70% 0 70% 0;opacity:.85}
+.op-amb{top:-6%;animation:oFall linear infinite}
+@keyframes oFloat{50%{transform:translateY(-10px)}}
+@keyframes oBlink{50%{opacity:.35}}
+@keyframes oFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(28px,55vh) rotate(180deg)}100%{transform:translate(-14px,112vh) rotate(380deg)}}
+@media(max-height:520px){.overlay{padding:8px}.o-names{font-size:2.1rem;margin:.05em 0 .2em}.o-names br{display:none}.o-bq img{width:min(60vw,36vh);width:min(60vw,36svh)}.o-cap{margin-top:.4rem;font-size:1.15rem}.o-hint{margin-top:.2rem}}
+@media(prefers-reduced-motion:reduce){.o-bq,.o-hint,.op-amb{animation:none}.overlay{transition-duration:.01s}}
+
+/* ================= Music button ================= */
+.music-btn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:26;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--champagne);background:rgba(255,250,243,.96);color:var(--brown);font:600 12px/1.2 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 28px rgba(49,28,23,.25);cursor:pointer}
+.music-btn[hidden]{display:none}
+.music-btn i{font-style:normal;font-size:16px;line-height:1}
+.music-btn.on i{animation:oBeat 1.6s ease-in-out infinite}
+@keyframes oBeat{50%{transform:scale(1.25)}}
+.music-btn:not(.on)::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:2px;margin:-1px 0 0 -13px;background:var(--brown);transform:rotate(-45deg);display:none}
+@media(max-width:600px){.music-btn{width:48px;padding:0;justify-content:center}.music-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.music-btn:not(.on)::after{display:block}}
 
 /* ================= Hero ================= */
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--header));display:grid;place-items:center;padding:64px 22px 150px;text-align:center;color:var(--ivory);background:linear-gradient(180deg,rgba(39,19,13,.82),rgba(51,28,19,.72)),url('assets/wedding-bouquet.webp') center/cover no-repeat;background-color:#382219}
@@ -285,18 +305,16 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
 </head>
 
 <body>
-<!-- ============ Opening curtain ============ -->
+<!-- ============ Opening: tap the bouquet ============ -->
 <div class="overlay" id="opening" role="dialog" aria-modal="true" aria-label="Wedding invitation">
-  <div class="curtain left"></div><div class="curtain right"></div>
-  <div class="invite-card">
-    <img class="card-garland" src="assets/floral-3.webp" alt="" aria-hidden="true">
-    <span class="eyebrow">Together with their families</span>
-    <img src="assets/monogram.png" alt="Shilrick and Anna monogram">
-    <p class="names-line">Shilrick L. Monsuller<br>&amp;<br>Anna Grace J. Mendoza</p>
-    <h2>You're Invited</h2>
-    <p class="eyebrow">May 15, 2027 · Cagayan de Oro City</p>
-    <button class="btn" id="openBtn" type="button">Open Invitation ✧</button>
-  </div>
+  <div id="oPetals" aria-hidden="true"></div>
+  <p class="o-eyebrow">The wedding of</p>
+  <p class="o-names">Shilrick <br>&amp; Anna Grace</p>
+  <button class="o-bq" id="openBtn" type="button" aria-label="Open the invitation">
+    <img id="oBouquet" src="assets/entrance-bouquet.webp" width="760" height="694" alt="Bouquet of ivory and rust roses with pampas grass">
+  </button>
+  <p class="o-cap">Our love, in full bloom</p>
+  <p class="o-hint">Tap the bouquet to open</p>
 </div>
 
 <!-- ============ Header ============ -->
@@ -690,6 +708,9 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
   <div class="lb-count" aria-live="polite"></div>
 </div>
 
+<audio id="song" src="assets/music.mp3" preload="auto"></audio>
+<button class="music-btn" id="musicBtn" type="button" hidden aria-pressed="false" aria-label="Turn the music on or off"><i aria-hidden="true">♪</i><span>Music on</span></button>
+
 <script>
 /* ======================================================
    SETTINGS — edit these when details are confirmed
@@ -708,24 +729,76 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Opening curtain (shown once per visit; skipped for direct links like #rsvp) ---------- */
+/* ---------- Opening: bouquet bloom + music (shown once per visit; skipped for direct links like #rsvp) ---------- */
 (function(){
-  const opening = $('#opening');
+  const opening = $('#opening'), song = $('#song'), mbtn = $('#musicBtn');
+  const setBtn = () => { const on = !song.paused; mbtn.setAttribute('aria-pressed', on); mbtn.classList.toggle('on', on); mbtn.querySelector('span').textContent = on ? 'Music on' : 'Music off'; };
+  const musicMissing = () => !!song.error || song.networkState === 3;
+  song.addEventListener('error', () => { mbtn.hidden = true; });
+  ['play','pause','ended'].forEach(ev => song.addEventListener(ev, setBtn));
+  mbtn.addEventListener('click', () => {
+    if (song.paused) { const p = song.play(); if (p && p.catch) p.catch(() => {}); } else song.pause();
+  });
+  const startMusic = () => {
+    if (musicMissing()) { mbtn.hidden = true; return; }
+    try {
+      const p = song.play(); mbtn.hidden = false;
+      let v = 0; song.volume = 0;
+      const t = setInterval(() => { v = Math.min(1, v + .05); try { song.volume = v; } catch(e) {} if (v >= 1) clearInterval(t); }, 150);
+      if (p && p.catch) p.catch(e => { if (musicMissing() || (e && e.name === 'NotSupportedError')) mbtn.hidden = true; else setBtn(); });
+    } catch(e) {}
+  };
+
   let seen = false;
   try { seen = sessionStorage.getItem('sa-opened') === '1'; } catch(e) {}
-  if (seen || location.hash) { opening.remove(); return; }
+  if (seen || location.hash) { opening.remove(); if (!musicMissing()) mbtn.hidden = false; return; }
+
   document.body.classList.add('lock');
+  const pet = $('#oPetals'), img = $('#oBouquet');
+  const cols = ['#f3dcc0','#e2a57a','#a4552e','#efe3d0','#c9a36a','#8a4426'];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  if (!reduceMotion) {
+    for (let i = 0; i < 16; i++) {
+      const e = document.createElement('i'), sz = rand(8, 16);
+      e.className = 'op op-amb';
+      e.style.cssText = 'left:' + rand(0,100) + '%;width:' + sz + 'px;height:' + sz * 1.1 + 'px;background:' + cols[i % cols.length] + ';animation-duration:' + rand(9,16) + 's;animation-delay:-' + rand(0,14) + 's';
+      pet.appendChild(e);
+    }
+    opening.addEventListener('pointermove', ev => {
+      img.style.setProperty('--ry', ((ev.clientX / innerWidth - .5) * 14) + 'deg');
+      img.style.setProperty('--rx', ((ev.clientY / innerHeight - .5) * -12) + 'deg');
+    });
+  }
+  const burst = () => {
+    const r = $('#openBtn').getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 46; i++) {
+      const e = document.createElement('i'), sz = rand(9, 20), ang = rand(0, 6.283), d = rand(90, Math.max(innerWidth, innerHeight) * .6);
+      const dx = Math.cos(ang) * d, dy = Math.sin(ang) * d * .8;
+      e.className = 'op';
+      e.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz * 1.1 + 'px;background:' + cols[i % cols.length];
+      pet.appendChild(e);
+      e.animate([
+        {transform:'translate(0,0) rotate(0) scale(.4)', opacity:0},
+        {transform:'translate(' + dx + 'px,' + dy + 'px) rotate(' + rand(90,300) + 'deg) scale(1)', opacity:.95, offset:.35},
+        {transform:'translate(' + dx * 1.15 + 'px,' + (dy + innerHeight * .55) + 'px) rotate(' + rand(300,720) + 'deg) scale(.9)', opacity:0}
+      ], {duration: rand(2200,3400), easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards'});
+    }
+  };
+  let opened = false;
   const open = () => {
-    opening.classList.add('open');
-    document.body.classList.remove('lock');
-    try { sessionStorage.setItem('sa-opened','1'); } catch(e) {}
-    setTimeout(() => opening.remove(), reduceMotion ? 0 : 1600);
+    if (opened) return; opened = true;
     document.removeEventListener('keydown', onKey);
+    try { sessionStorage.setItem('sa-opened','1'); } catch(e) {}
+    startMusic();
+    opening.classList.add('open');
+    if (reduceMotion) { opening.remove(); document.body.classList.remove('lock'); return; }
+    burst();
+    setTimeout(() => opening.classList.add('fade'), 1500);
+    setTimeout(() => { opening.remove(); document.body.classList.remove('lock'); window.scrollTo(0, 0); }, 2700);
   };
   const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter') open(); };
   $('#openBtn').addEventListener('click', open);
   document.addEventListener('keydown', onKey);
-  $('#openBtn').focus();
 })();
 
 /* ---------- Mobile menu ---------- */

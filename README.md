@@ -37,6 +37,11 @@ Also in the `CONFIG` block at the bottom of `index.html`:
 
 Until the URL is set, guests who submit see a polite note that online RSVP isn't active yet.
 
+## Entrance and music
+- The entrance uses `assets/entrance-bouquet.webp`. Link previews use `assets/og-image.png`.
+- **Music:** add your own MP3 as `assets/music.mp3`. It starts when a guest taps the bouquet and fades in. A small ♪ button (bottom-left) pauses or resumes it. If `music.mp3` is not uploaded, the button stays hidden and nothing breaks.
+- The link-preview tags already use `https://shilrickannagrace.adaywithjesus.uk/` (from the `CNAME` file).
+
 ## What's new in this version
 - Added Our Story, Event Details & Schedule, FAQs, and Accommodations sections
 - Large "Menu" button with full-screen menu on phones; floating RSVP button
@@ -44,7 +49,7 @@ Until the URL is set, guests who submit see a polite note that online RSVP isn't
 - Fixed the broken calendar button; added Google Calendar and Apple/Outlook buttons
 - Waze link alongside Google Maps
 - Gallery viewer with next/previous and swipe
-- Opening curtain shows once per visit and is skipped for direct links (e.g. `…/#rsvp`)
+- Opening screen is now the tap-the-bouquet entrance (petals burst, then the invitation appears). It shows once per visit and is skipped for direct links (e.g. `…/#rsvp`)
 - Link-preview tags, cleaned-up styles, reduced-motion support
 
 `WORDING.md` has ready-to-use text for printed invitations, posts and messages.
