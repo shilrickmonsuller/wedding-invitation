@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shilrick &amp; Anna · May 15, 2027">
 <meta property="og:description" content="You're invited to our wedding at Country Village Hotel, Cagayan de Oro City. Tap to view the invitation and RSVP.">
-<meta property="og:image" content="https://shilrickannagrace.adaywithjesus.uk/assets/og-image.png">
+<meta property="og:image" content="https://shilrickannagrace.adaywithjesus.uk/og-image.png">
 <meta property="og:url" content="https://shilrickannagrace.adaywithjesus.uk/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -92,6 +92,9 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
 .o-bq img{display:block;width:min(88vw,44vh,430px);width:min(88vw,44svh,430px);height:auto;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,opacity 1.5s ease,filter 1.5s ease;filter:drop-shadow(0 18px 16px rgba(87,53,40,.28))}
 .overlay.open .o-bq{animation:none}
 .overlay.open .o-bq img{transform:scale(2.1) rotate(5deg);opacity:0;filter:blur(8px);transition:transform 1.6s cubic-bezier(.4,0,.2,1),opacity 1.4s ease .1s,filter 1.4s ease}
+.overlay.noimg .o-bq img,.overlay.noimg .o-hint{display:none}
+.overlay.noimg .o-bq{animation:none;margin:1.4rem 0;padding:16px 32px;border:1px solid var(--mocha);border-radius:999px;background:rgba(255,250,243,.92);font:600 12px/1.2 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+.overlay.noimg .o-bq::before{content:'Open the invitation'}
 .o-cap{margin:.9rem 0 0;font:italic 500 1.4rem/1.3 'Cormorant Garamond',serif;transition:opacity .6s}
 .o-hint{margin:.5rem 0 0;font:500 12px/1.4 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mocha);animation:oBlink 2.2s ease-in-out infinite;transition:opacity .4s}
 .overlay.open .o-eyebrow,.overlay.open .o-names,.overlay.open .o-cap,.overlay.open .o-hint{opacity:0}
@@ -311,7 +314,7 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
   <p class="o-eyebrow">The wedding of</p>
   <p class="o-names">Shilrick <br>&amp; Anna Grace</p>
   <button class="o-bq" id="openBtn" type="button" aria-label="Open the invitation">
-    <img id="oBouquet" src="assets/entrance-bouquet.webp" width="760" height="694" alt="Bouquet of ivory and rust roses with pampas grass">
+    <img id="oBouquet" src="entrance-bouquet.webp" width="760" height="694" alt="Bouquet of ivory and rust roses with pampas grass">
   </button>
   <p class="o-cap">Our love, in full bloom</p>
   <p class="o-hint">Tap the bouquet to open</p>
@@ -708,7 +711,7 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
   <div class="lb-count" aria-live="polite"></div>
 </div>
 
-<audio id="song" src="assets/music.mp3" preload="auto"></audio>
+<audio id="song" src="music.mp3" preload="auto"></audio>
 <button class="music-btn" id="musicBtn" type="button" hidden aria-pressed="false" aria-label="Turn the music on or off"><i aria-hidden="true">♪</i><span>Music on</span></button>
 
 <script>
@@ -755,6 +758,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
   document.body.classList.add('lock');
   const pet = $('#oPetals'), img = $('#oBouquet');
+  const noImg = () => opening.classList.add('noimg');
+  img.addEventListener('error', noImg);
+  if (img.complete && img.naturalWidth === 0) noImg();
   const cols = ['#f3dcc0','#e2a57a','#a4552e','#efe3d0','#c9a36a','#8a4426'];
   const rand = (a, b) => a + Math.random() * (b - a);
   if (!reduceMotion) {
