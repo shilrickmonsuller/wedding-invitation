@@ -27,19 +27,22 @@ Placeholders appear on the page with a dashed underline. Search `index.html` for
 
 Also in the `CONFIG` block at the bottom of `index.html`:
 - `end` — reception end time (only used for calendar entries; currently 9:00 PM as a placeholder)
-- `webhookUrl` — your n8n webhook
+- `sheetUrl` — your Google Apps Script web app link (see RSVP below)
 
-## RSVP (n8n)
-1. Create a **Webhook** node (POST) in n8n and copy its **Production URL** into `webhookUrl`.
-2. In the webhook node options, allow your GitHub Pages origin (`https://YOUR-USERNAME.github.io`) under CORS/Allowed Origins, or the browser will block the request.
-3. Fields sent: `guestName`, `attendance` (Yes/No), `guestCount` (0 if declining), `contact`, `message`, `submittedAt`, `page`.
-4. Connect it to Google Sheets (or similar) and activate the workflow.
+## RSVP (Google Form style, saves to a Google Sheet)
+1. Create a Google Sheet (any name). Open **Extensions → Apps Script**, delete the sample code, paste everything from `rsvp-google-sheet.gs`, and save.
+2. Click **Deploy → New deployment → Web app**. Set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access.
+3. Copy the **Web app URL** (ends in `/exec`) into `sheetUrl` in the `CONFIG` block of `index.html`.
+4. Each reply adds a row on a tab named `RSVP`: Timestamp, Full name, Attending (Yes/No), Number of guests, Mobile / email, Message.
+5. After any change to the script, use **Deploy → Manage deployments → Edit → New version**.
 
-Until the URL is set, guests who submit see a polite note that online RSVP isn't active yet.
+Until the link is set, guests who submit see a polite note that online RSVP isn't active yet. Keep the Sheet private; do not put its link on the site.
+
+- The first section uses `hero-bg.jpg` as its background.
 
 ## Entrance and music
-- The entrance uses `assets/entrance-bouquet.webp`. Link previews use `assets/og-image.png`.
-- **Music:** add your own MP3 as `assets/music.mp3`. It starts when a guest taps the bouquet and fades in. A small ♪ button (bottom-left) pauses or resumes it. If `music.mp3` is not uploaded, the button stays hidden and nothing breaks.
+- The entrance uses `entrance-bouquet.webp`. Link previews use `og-image.png`.
+- **Music:** add your own MP3 as `music.mp3`. It starts when a guest taps the bouquet and fades in. A small ♪ button (bottom-left) pauses or resumes it. If `music.mp3` is not uploaded, the button stays hidden and nothing breaks.
 - The link-preview tags already use `https://shilrickannagrace.adaywithjesus.uk/` (from the `CNAME` file).
 
 ## What's new in this version
