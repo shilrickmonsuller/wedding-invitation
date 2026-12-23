@@ -29,16 +29,12 @@ Also in the `CONFIG` block at the bottom of `index.html`:
 - `end` — reception end time (only used for calendar entries; currently 9:00 PM as a placeholder)
 - `sheetUrl` — your Google Apps Script web app link (see RSVP below)
 
-## RSVP (Google Form style, saves to a Google Sheet)
-1. Create a Google Sheet (any name). Open **Extensions → Apps Script**, delete the sample code, paste everything from `rsvp-google-sheet.gs`, and save.
-2. Click **Deploy → New deployment → Web app**. Set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access.
-3. Copy the **Web app URL** (ends in `/exec`) into `sheetUrl` in the `CONFIG` block of `index.html`.
-4. Each reply adds a row on a tab named `RSVP`: Timestamp, Full name, Attending (Yes/No), Number of guests, Mobile / email, Message.
-5. After any change to the script, use **Deploy → Manage deployments → Edit → New version**.
-
-Until the link is set, guests who submit see a polite note that online RSVP isn't active yet. Keep the Sheet private; do not put its link on the site.
-
-- The first section uses `hero-bg.jpg` as its background.
+## RSVP (guests search their name, answer for each person, saved to your Google Sheet)
+1. In your Google Sheet open **Extensions → Apps Script**, replace all the code with `rsvp-google-sheet.gs`, and save.
+2. **Deploy → Manage deployments → pencil icon → Version: New version → Deploy.** The `/exec` link stays the same and is already in `sheetUrl` in `index.html`.
+3. Add a tab named **Guests** (or open your `/exec` link with `?action=find&q=test+name` once and it is created for you). Columns: **A Group** (a unique ID per household, e.g. G001), **B Guest name** (first and last), **C Note** (optional, e.g. "Groom's side", shown only when two reservations share a name). Seats = number of rows with the same Group ID.
+4. Guests type their first and last name, see their reserved seats and the names on their reservation, and choose Attending / Not Attending for each. Answers land on the **RSVP** tab, one row per guest. Guests can return and update their answers; the new answers replace the old rows.
+5. Keep the Sheet private. Do not put its link on the site.
 
 ## Entrance and music
 - The entrance uses `entrance-bouquet.webp`. Link previews use `og-image.png`.
