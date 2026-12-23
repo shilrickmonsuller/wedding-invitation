@@ -34,7 +34,8 @@ Also in the `CONFIG` block at the bottom of `index.html`:
 2. **Deploy → Manage deployments → pencil icon → Version: New version → Deploy.** The `/exec` link stays the same and is already in `sheetUrl` in `index.html`.
 3. Add a tab named **Guests** (or open your `/exec` link with `?action=find&q=test+name` once and it is created for you). Columns: **A Group** (a unique ID per household, e.g. G001), **B Guest name** (first and last), **C Note** (optional, e.g. "Groom's side", shown only when two reservations share a name). Seats = number of rows with the same Group ID.
 4. Guests type their first and last name, see their reserved seats and the names on their reservation, and choose Attending / Not Attending for each. Answers land on the **RSVP** tab, one row per guest. Guests can return and update their answers; the new answers replace the old rows.
-5. Keep the Sheet private. Do not put its link on the site.
+5. A **Summary** tab (head count, who is attending, not attending, no reply yet, by household) is created and refreshed automatically after every RSVP. Use the **Wedding RSVP → Refresh summary** menu after editing rows by hand.
+6. Keep the Sheet private. Do not put its link on the site.
 
 ## Entrance and music
 - The entrance uses `entrance-bouquet.webp`. Link previews use `og-image.png`.
