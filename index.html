@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3b211a">
 <title>Shilrick &amp; Anna | Wedding Invitation · May 15, 2027</title>
-<meta name="description" content="Shilrick &amp; Anna are getting married! Saturday, May 15, 2027 · 2:30 PM · Country Village Hotel, Cagayan de Oro City. View the details and kindly RSVP.">
+<meta name="description" content="Shilrick &amp; Anna are getting married! Saturday, May 15, 2027 · 3:00 PM · Country Village Hotel, Cagayan de Oro City. View the details and kindly RSVP.">
 
 <!-- Link preview for Messenger, Facebook and Viber. -->
 <meta property="og:type" content="website">
@@ -226,7 +226,11 @@ nav{max-width:1240px;margin:auto;height:var(--header);display:flex;align-items:c
 .schedule span{font-size:15px;color:var(--muted)}
 
 /* Dress code */
-.dress{display:grid;gap:28px;margin-top:28px}
+.attire-cap{text-align:center;max-width:680px;margin:0 auto 14px}
+.attire-cap h3{font-size:34px;margin:0 0 6px}
+.attire-cap p{margin:0}
+.guest-attire{margin-top:36px}
+.dress{display:grid;gap:14px;margin-top:0}
 .dress img{width:100%;border:6px solid var(--paper);box-shadow:var(--shadow)}
 .dress h3{font-size:34px}
 .swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:22px 0}
@@ -353,30 +357,47 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
 .map{width:100%;height:320px;border:0;margin-top:22px;display:block}
 .info-grid{display:grid;gap:18px;margin-top:22px;text-align:left}
 .info-grid .card h3{font-size:26px}
-@media(min-width:760px){.info-grid{grid-template-columns:1fr 1fr}.map{height:400px}}
+.stay{text-align:left}.stay-ico{display:block;margin:0 auto 10px;color:var(--brown)}.stay h3{text-align:center;font-size:30px!important}.stay-link{display:inline-flex;align-items:center;gap:12px;color:var(--brown);text-decoration:underline;text-underline-offset:5px}
+
+@media(min-width:760px){.map{height:400px}}
 
 /* Gallery: scrapbook of taped photos */
-.gscrap{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;max-width:560px;margin:38px auto 0;padding:0 4px;grid-template-areas:"a a" "b c" "d e" "w w" "f g"}
-.g-item{position:relative;display:block;width:100%;margin:0;padding:0;border:8px solid #fffdf9;background:#fffdf9;box-shadow:0 10px 24px rgba(46,26,21,.16);cursor:zoom-in;aspect-ratio:3/4;transform:rotate(var(--r,0deg));transition:transform .35s,box-shadow .35s}
+.gscrap{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;max-width:560px;margin:38px auto 0;padding:0 4px;grid-template-areas:"a a" "b c" "n1 n1" "d g" "n2 n3" "n4 n4" "n5 n6" "w w"}
+.g-item{position:relative;display:block;width:100%;margin:0;padding:0;border:8px solid #fffdf9;background:#fffdf9;box-shadow:0 10px 24px rgba(46,26,21,.16);cursor:zoom-in;aspect-ratio:3/4;transform:rotate(var(--r,0deg));transition:transform .35s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
 .g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
 .g-item:before{content:'';position:absolute;z-index:2;top:-14px;left:50%;width:78px;height:24px;margin-left:-39px;background:rgba(219,196,167,.72);box-shadow:0 1px 3px rgba(0,0,0,.12);transform:rotate(var(--t,-3deg))}
 .g-item:hover,.g-item:focus-visible{transform:rotate(0) scale(1.03);box-shadow:0 16px 34px rgba(46,26,21,.24);z-index:3}
+.g-item:active{transform:rotate(0) scale(.98)}
+.g-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:26px 10px 9px;text-align:center;color:#fff;font-size:1.05rem;line-height:1.2;background:linear-gradient(transparent,rgba(30,16,12,.62));opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.g-item:hover .g-cap,.g-item:focus-visible .g-cap{opacity:1;transform:none}
+/* drop-in when scrolled into view (only when JS is on) */
+.gscrap.js .g-item{opacity:0;transform:translateY(38px) rotate(calc(var(--r,0deg)*4));transition:opacity .7s ease var(--d,0s),transform .85s cubic-bezier(.2,.8,.2,1) var(--d,0s),box-shadow .35s}
+.gscrap.js.in .g-item{opacity:1;transform:rotate(var(--r,0deg))}
+.gscrap.js.in .g-item:hover,.gscrap.js.in .g-item:focus-visible{transform:rotate(0) scale(1.03)}
+.gscrap.js.settled .g-item{transition:transform .35s,box-shadow .35s}
 .g-a{grid-area:a;width:80%;justify-self:center;--r:-1.6deg;--t:-4deg;--pos:50% 78%}
 .g-b{grid-area:b;--r:1.4deg;--t:3deg}
 .g-c{grid-area:c;--r:-1.2deg;--t:-2deg}
 .g-d{grid-area:d;--r:-1.3deg;--t:2deg}
-.g-e{grid-area:e;--r:1.5deg;--t:-3deg}
-.g-w{grid-area:w;aspect-ratio:4/3;--r:.8deg;--t:2deg;--pos:50% 65%}
-.g-f{grid-area:f;--r:-1.1deg;--t:-2deg}
 .g-g{grid-area:g;--r:1.3deg;--t:3deg}
+.g-n1{grid-area:n1;aspect-ratio:4/3;--r:1deg;--t:-3deg}
+.g-n2{grid-area:n2;--r:-1.4deg;--t:3deg}
+.g-n3{grid-area:n3;--r:1.2deg;--t:-2deg}
+.g-n4{grid-area:n4;aspect-ratio:4/3;--r:-.9deg;--t:2deg}
+.g-n5{grid-area:n5;--r:1.5deg;--t:-3deg;--pos:22% 50%}
+.g-n6{grid-area:n6;--r:-1.2deg;--t:3deg;--pos:40% 50%}
+.g-w{grid-area:w;aspect-ratio:4/3;--r:.8deg;--t:2deg;--pos:50% 65%}
 @media(min-width:850px){
-  .gscrap{max-width:1000px;grid-template-columns:repeat(4,1fr);gap:26px 22px;grid-template-areas:"a a b c" "a a d e" "w w f g"}
-  .g-a{width:100%;aspect-ratio:auto;justify-self:stretch}
-  .g-w{aspect-ratio:auto}
+  .gscrap{max-width:1000px;grid-template-columns:repeat(4,1fr);gap:26px 22px;grid-template-areas:"a a b c" "a a d g" "n2 n3 n1 n1" "n5 n6 n4 n4" "w w w w"}
+  .g-a,.g-n1,.g-n4{width:100%;aspect-ratio:auto;justify-self:stretch}
+  .g-w{aspect-ratio:2.4/1}
 }
+@media(prefers-reduced-motion:reduce){.gscrap.js .g-item{opacity:1;transform:rotate(var(--r,0deg));transition:none}}
 .lightbox{position:fixed;inset:0;z-index:80;background:rgba(22,12,11,.94);display:none;align-items:center;justify-content:center;padding:60px 12px}
 .lightbox.show{display:flex}
-.lightbox img{max-width:92vw;max-height:80vh;object-fit:contain}
+.lightbox img{max-width:92vw;max-height:76vh;object-fit:contain;transition:opacity .25s}
+.lb-cap{position:absolute;bottom:54px;left:0;right:0;text-align:center;color:#fff;font-size:1.35rem;padding:0 64px;pointer-events:none}
+.lightbox .lb-play{top:12px;left:12px;font-size:18px}
 .lightbox button{position:absolute;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);width:52px;height:52px;font-size:30px;line-height:1;cursor:pointer}
 .lb-close{top:12px;right:12px}
 .lb-prev{left:10px;top:50%;transform:translateY(-50%)}
@@ -446,7 +467,7 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <p class="fullnames">Shilrick L. Monsuller &nbsp;·&nbsp; Anna Grace J. Mendoza</p>
     <div class="dow">Saturday</div>
     <p class="date">May 15, 2027</p>
-    <p class="time">2:30 in the afternoon</p>
+    <p class="time">3:00 in the afternoon</p>
     <p class="venue">Country Village Hotel</p>
     <p class="city">Cagayan de Oro City</p>
     <div class="countdown" id="countdown" aria-live="off"></div>
@@ -504,7 +525,7 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <h2>Event Details</h2>
     <img class="flourish" src="assets/floral-3.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="cards">
-      <div class="card"><div class="icon" aria-hidden="true">✦</div><h3>When</h3><p class="big">Saturday<br>May 15, 2027</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">✦</div><h3>When</h3><p class="big">Saturday<br>May 15, 2027<br>3:00 PM</p></div>
       <div class="card"><div class="icon" aria-hidden="true">❦</div><h3>Where</h3><p class="big">Country Village Hotel</p><p>Cagayan de Oro City<br>Ceremony &amp; reception at the same venue</p></div>
       <div class="card"><div class="icon" aria-hidden="true">✧</div><h3>Attire</h3><p class="big">Semi-formal</p><p>Coffee brown &amp; ivory shades<br><a href="#attire">See the dress guide</a></p></div>
     </div>
@@ -524,10 +545,14 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <img class="flourish" src="assets/floral-6.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="sponsor-attire">
       <figure class="sponsor-guide">
+        <figcaption class="attire-cap"><h3>Principal Sponsors</h3><p>For our wedding, we kindly request our Principal Sponsors to wear formal attire or gowns for ladies, and Barong Tagalog for gentlemen.</p></figcaption>
         <button class="zoom-btn" type="button" data-zoom aria-label="Enlarge the principal sponsors attire guide">
-          <img src="principal-sponsors-attire.webp" onerror="this.onerror=null;this.src='assets/principal-sponsors-attire.webp'" width="1243" height="800" loading="lazy" alt="Principal sponsors attire guide: formal gowns for ladies and Barong Tagalog for gentlemen in ivory, champagne, gold and chocolate brown">
+          <img src="principal-sponsors-attire.webp" onerror="this.onerror=null;this.src='assets/principal-sponsors-attire.webp'" width="1400" height="901" loading="lazy" alt="Principal sponsors attire guide: formal gowns for ladies and Barong Tagalog for gentlemen in ivory, champagne, gold and chocolate brown">
         </button>
       </figure>
+    </div>
+    <div class="guest-attire">
+      <div class="attire-cap"><h3>Guests</h3><p>We would love to see you in semi-formal to formal attire that suits our color motif.</p></div>
     </div>
     <div class="dress">
       <img data-zoom src="assets/guest-attire-guide.jpg" alt="Guest attire guide showing dresses and menswear in chocolate, mocha, taupe, champagne and ivory" loading="lazy">
@@ -612,7 +637,7 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <div class="gf" id="rsvpApp">
       <form class="gcard head rvfind" id="findForm" novalidate>
         <h3>Shilrick &amp; Anna’s Wedding</h3>
-        <p>Saturday, May 15, 2027 · 2:30 PM<br>Country Village Hotel, Cagayan de Oro City</p>
+        <p>Saturday, May 15, 2027 · 3:00 PM<br>Country Village Hotel, Cagayan de Oro City</p>
         <p><strong>RSVP by April 15, 2027</strong></p>
         <label class="gq rvq" for="findName">Search your name to view your reservation.</label>
         <input class="gin" type="text" id="findName" autocomplete="name" placeholder="First and last name">
@@ -639,13 +664,13 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <h2>Questions &amp; Answers</h2>
     <img class="flourish" src="assets/floral-3.webp" alt="" aria-hidden="true" loading="lazy">
     <details class="accordion faq"><summary>When should I RSVP?</summary><div><p>Kindly send your response on or before <strong>April 15, 2027</strong> using the <a href="#rsvp">RSVP form</a> so we can prepare a seat for you.</p></div></details>
-    <details class="accordion faq"><summary>What time should I arrive?</summary><div><p>The ceremony begins promptly at <strong>2:30 PM</strong>. We kindly ask guests to arrive by <span class="tbd">[ARRIVAL TIME]</span> to be seated.</p></div></details>
+    <details class="accordion faq"><summary>What time should I arrive?</summary><div><p>The ceremony begins promptly at <strong>3:00 PM</strong>. We kindly ask guests to arrive by <strong>2:30 PM</strong> or earlier for more time to mingle and relax before the ceremony.</p></div></details>
     <details class="accordion faq"><summary>Where are the ceremony and reception?</summary><div><p>Both are at <strong>Country Village Hotel, Cagayan de Oro City</strong>. See <a href="#venue">Venue &amp; Directions</a> for the map.</p></div></details>
     <details class="accordion faq"><summary>What should I wear?</summary><div><p>Semi-formal attire in coffee brown, chocolate brown, taupe, beige, or ivory. See the <a href="#attire">dress guide</a> for inspiration.</p></div></details>
-    <details class="accordion faq"><summary>May I bring a plus-one or my children?</summary><div><p>Seats are reserved only for the guests named on your invitation. This is an adult-only celebration, so if possible, we kindly ask that you leave your children at home. Thank you for understanding.</p></div></details>
-    <details class="accordion faq"><summary>Is there parking at the venue?</summary><div><p><span class="tbd">[Parking details — to confirm with the venue.]</span></p></div></details>
-    <details class="accordion faq"><summary>May I take photos during the ceremony?</summary><div><p><span class="tbd">[Your photo policy for the ceremony.]</span></p></div></details>
-    <details class="accordion faq"><summary>Who can I contact with questions?</summary><div><p><span class="tbd">[CONTACT NAME]</span> · <span class="tbd">[MOBILE NUMBER]</span></p></div></details>
+    <details class="accordion faq"><summary>May I bring a plus-one or my children?</summary><div><p>Due to venue and seating limitations, we kindly and firmly request that the invitation be limited to those named on the invite. If you wish to bring your little ones who are not included in the invitation please ensure that they are carried and do not accept an additional seat. Thank you for your understanding!</p></div></details>
+    <details class="accordion faq"><summary>Is there parking at the venue?</summary><div><p>There is parking space around the venue. However, we suggest coming earlier to secure a spot.</p></div></details>
+    <details class="accordion faq"><summary>May I take photos during the ceremony?</summary><div><p>Take lots of photos! We will be providing a QR code at the wedding and we would love for you to upload your beautiful pictures and share them with us!</p></div></details>
+    <details class="accordion faq"><summary>Who can I contact with questions?</summary><div><p>Anna Grace Mendoza · <a href="tel:+639171285769">09171285769</a><br>Shilrick Monsuller · <a href="tel:+639764696542">09764696542</a></p></div></details>
   </div>
 </section>
 
@@ -656,27 +681,22 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <h2>Venue &amp; Stay</h2>
     <img class="flourish" src="assets/floral-6.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="venue-card">
-      <span class="eyebrow">Ceremony &amp; Reception · 2:30 PM</span>
+      <span class="eyebrow">Ceremony &amp; Reception · 3:00 PM</span>
       <h3>Country Village Hotel</h3>
-      <p>Cagayan de Oro City, Philippines<br><span class="tbd">[FULL STREET ADDRESS]</span></p>
+      <p>Villarin Street, Barangay Carmen,<br>Cagayan De Oro City, 9000 Misamis Oriental,<br>Philippines</p>
       <div class="btn-row">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Country+Village+Hotel+Cagayan+de+Oro" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-        <a class="btn outline" href="https://waze.com/ul?q=Country%20Village%20Hotel%20Cagayan%20de%20Oro&amp;navigate=yes" target="_blank" rel="noopener">Open in Waze ↗</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Country+Village+Hotel%2C+Villarin+Street%2C+Barangay+Carmen%2C+Cagayan+De+Oro+City%2C+9000+Misamis+Oriental%2C+Philippines" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        <a class="btn outline" href="https://waze.com/ul?q=Country%20Village%20Hotel%2C%20Villarin%20Street%2C%20Barangay%20Carmen%2C%20Cagayan%20De%20Oro%20City%2C%209000%20Misamis%20Oriental%2C%20Philippines&amp;navigate=yes" target="_blank" rel="noopener">Open in Waze ↗</a>
       </div>
-      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Country%20Village%20Hotel%20Cagayan%20de%20Oro&amp;output=embed" title="Map of Country Village Hotel, Cagayan de Oro"></iframe>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Country%20Village%20Hotel%2C%20Villarin%20Street%2C%20Barangay%20Carmen%2C%20Cagayan%20De%20Oro%20City%2C%209000%20Misamis%20Oriental%2C%20Philippines&amp;output=embed" title="Map of Country Village Hotel, Cagayan de Oro"></iframe>
     </div>
 
     <div class="info-grid">
-      <div class="card">
-        <span class="eyebrow">Getting there</span>
-        <h3>Travel Notes</h3>
-        <p>Guests flying in will arrive at Laguindingan Airport. <span class="tbd">[Travel time to the venue and transport tips.]</span></p>
-      </div>
-      <div class="card">
-        <span class="eyebrow">Where to stay</span>
-        <h3>Accommodations</h3>
-        <p><strong>Country Village Hotel</strong> (our venue) — <span class="tbd">[Room booking details or special rate.]</span></p>
-        <p><span class="tbd">[OTHER HOTEL OPTION — name, distance and contact.]</span></p>
+      <div class="card stay">
+        <svg class="stay-ico" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h20a4 4 0 0 1 4 4v22l-9 9H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M36 32h-5a2 2 0 0 0-2 2v7"/><path d="M15 15h14M15 21h14M15 27h8"/></svg>
+        <h3>Book Accommodations Ahead!</h3>
+        <p>Feel free to browse through Agoda for the best deals and discounts on hotel stays in Cagayan de Oro.</p>
+        <p><a class="stay-link" href="https://www.agoda.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/><path d="M15 3h6v6M10 14L21 3"/></svg>agoda.com</a></p>
       </div>
     </div>
   </div>
@@ -688,16 +708,20 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
     <span class="eyebrow">Moments worth remembering</span>
     <h2>Our Gallery</h2>
     <img class="flourish" src="assets/floral-3.webp" alt="" aria-hidden="true" loading="lazy">
-    <p>A collection of memories, laughter, and moments we treasure. Tap a photo to view it larger.</p>
+    <p>A collection of memories, laughter, and moments we treasure. Tap a photo to view it larger, swipe through them, or press play for a slideshow.</p>
     <div class="gscrap" id="gallery-grid">
-      <button class="g-item g-a" type="button"><img src="assets/gallery-13.jpg" alt="Shilrick and Anna seated together, smiling" loading="lazy" decoding="async"></button>
-      <button class="g-item g-b" type="button"><img src="assets/gallery-9.jpg" alt="A playful selfie of Shilrick and Anna" loading="lazy" decoding="async"></button>
-      <button class="g-item g-c" type="button"><img src="assets/gallery-11.jpg" alt="Shilrick and Anna at a café" loading="lazy" decoding="async"></button>
-      <button class="g-item g-d" type="button"><img src="assets/gallery-12.jpg" alt="Iced coffees and cake together" loading="lazy" decoding="async"></button>
-      <button class="g-item g-e" type="button"><img src="assets/gallery-2.jpg" alt="Shilrick and Anna at a floral reception stage" loading="lazy" decoding="async"></button>
-      <button class="g-item g-w" type="button"><img src="assets/gallery-14.jpg" alt="Shilrick and Anna with their family and loved ones" loading="lazy" decoding="async"></button>
-      <button class="g-item g-f" type="button"><img src="assets/gallery-15.jpg" alt="Shilrick and Anna with family and friends" loading="lazy" decoding="async"></button>
-      <button class="g-item g-g" type="button"><img src="assets/gallery-16.jpg" alt="Shilrick and Anna enjoying dinner by the water" loading="lazy" decoding="async"></button>
+      <button class="g-item g-a" type="button" data-cap="Together, always"><img src="assets/gallery-13.jpg" alt="Shilrick and Anna seated together, smiling" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Together, always</span></button>
+      <button class="g-item g-b" type="button" data-cap="Silly us"><img src="assets/gallery-9.jpg" alt="A playful selfie of Shilrick and Anna" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Silly us</span></button>
+      <button class="g-item g-c" type="button" data-cap="Coffee dates"><img src="assets/gallery-11.jpg" alt="Shilrick and Anna at a café" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Coffee dates</span></button>
+      <button class="g-item g-n1" type="button" data-cap="Lunch dates"><img src="assets/gallery-17.jpg" alt="Shilrick and Anna sharing a meal at Backyard BBQ" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Lunch dates</span></button>
+      <button class="g-item g-d" type="button" data-cap="Sweet little moments"><img src="assets/gallery-12.jpg" alt="Iced coffees and cake together" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Sweet little moments</span></button>
+      <button class="g-item g-g" type="button" data-cap="Dinner by the water"><img src="assets/gallery-16.jpg" alt="Shilrick and Anna enjoying dinner by the water" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Dinner by the water</span></button>
+      <button class="g-item g-n2" type="button" data-cap="The best kind of laughter"><img src="assets/gallery-18.jpg" alt="Shilrick and Anna laughing together" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">The best kind of laughter</span></button>
+      <button class="g-item g-n3" type="button" data-cap="Talking with our hands"><img src="assets/gallery-19.jpg" alt="Shilrick and Anna chatting with their hands" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Talking with our hands</span></button>
+      <button class="g-item g-n4" type="button" data-cap="Road trips"><img src="assets/gallery-20.jpg" alt="Shilrick and Anna on a drive together" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Road trips</span></button>
+      <button class="g-item g-n5" type="button" data-cap="Forever starts here"><img src="assets/gallery-21.jpg" alt="Holding hands, with the engagement ring and a ring box" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Forever starts here</span></button>
+      <button class="g-item g-n6" type="button" data-cap="Flowers and smiles"><img src="assets/gallery-22.jpg" alt="Shilrick and Anna with a bouquet of flowers" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">Flowers and smiles</span></button>
+      <button class="g-item g-w" type="button" data-cap="With the people we love"><img src="assets/gallery-14.jpg" alt="Shilrick and Anna with their family and loved ones" loading="lazy" decoding="async"><span class="g-cap" aria-hidden="true">With the people we love</span></button>
     </div>
   </div>
 </section>
@@ -717,9 +741,11 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-close" type="button" aria-label="Close photo">×</button>
+  <button class="lb-play" type="button" aria-label="Play slideshow">▶</button>
   <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
   <img alt="">
   <button class="lb-next" type="button" aria-label="Next photo">›</button>
+  <div class="lb-cap" aria-live="polite"></div>
   <div class="lb-count" aria-live="polite"></div>
 </div>
 <div class="lightbox" id="zoomBox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -737,11 +763,11 @@ select.gin{max-width:220px;background:var(--paper);cursor:pointer}
 const CONFIG = {
   // Paste your Google Apps Script web app URL (https://script.google.com/macros/s/.../exec). Leave blank until ready.
   sheetUrl: 'https://script.google.com/macros/s/AKfycbxx7ENHdyFbM1_M0xrIoV700fYCIr_4X9aBlofUm9HNvLMGY7T_HfYgELP5yJTG4eC1ow/exec',
-  start: '2027-05-15T14:30:00+08:00',
+  start: '2027-05-15T15:00:00+08:00',
   // End time is only used for calendar entries. Update once the reception end time is known.
   end:   '2027-05-15T21:00:00+08:00',
   title: 'Wedding of Shilrick & Anna',
-  location: 'Country Village Hotel, Cagayan de Oro City, Philippines'
+  location: 'Country Village Hotel, Villarin Street, Barangay Carmen, Cagayan De Oro City, 9000 Misamis Oriental, Philippines'
 };
 
 const $ = s => document.querySelector(s);
@@ -862,7 +888,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const s = new Date(CONFIG.start), e = new Date(CONFIG.end);
   const fmt = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const site = location.href.split('#')[0];
-  const details = 'Ceremony at 2:30 PM, followed by the reception at the same venue.\nInvitation & RSVP: ' + site;
+  const details = 'Ceremony at 3:00 PM, followed by the reception at the same venue.\nInvitation & RSVP: ' + site;
   $('#gcalBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent(CONFIG.title)
     + '&dates=' + fmt(s) + '/' + fmt(e)
@@ -904,34 +930,68 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   window.addEventListener('scroll', updateFab, {passive:true}); updateFab();
 })();
 
-/* ---------- Gallery lightbox (tap, arrows, swipe) ---------- */
+/* ---------- Gallery: drop-in, hover tilt, lightbox with captions + slideshow ---------- */
 (function(){
-  const box = $('#lightbox'), img = box.querySelector('img'), count = box.querySelector('.lb-count');
-  const items = $$('.g-item'); let i = 0, lastFocus = null, startX = null;
+  const grid = $('#gallery-grid'); if (!grid) return;
+  const items = $$('.g-item');
+  /* drop-in when the gallery scrolls into view */
+  grid.classList.add('js');
+  items.forEach((el, n) => el.style.setProperty('--d', (n * 0.09).toFixed(2) + 's'));
+  const settle = () => setTimeout(() => grid.classList.add('settled'), 1900);
+  if (reduceMotion || !('IntersectionObserver' in window)) { grid.classList.add('in', 'settled'); }
+  else {
+    const gio = new IntersectionObserver(es => { if (es[0].isIntersecting) { grid.classList.add('in'); settle(); gio.disconnect(); } }, {threshold: .08});
+    gio.observe(grid);
+  }
+  /* soft 3D tilt that follows the mouse (desktop only) */
+  if (!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    items.forEach(el => {
+      el.addEventListener('pointermove', e => {
+        if (!grid.classList.contains('settled')) return;
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(800px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 10).toFixed(2) + 'deg) scale(1.04)';
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* lightbox */
+  const box = $('#lightbox'), img = box.querySelector('img'), count = box.querySelector('.lb-count'), cap = box.querySelector('.lb-cap'), play = box.querySelector('.lb-play');
+  let i = 0, lastFocus = null, startX = null, timer = null;
   const show = n => {
     i = (n + items.length) % items.length;
     const src = items[i].querySelector('img');
-    img.src = src.src; img.alt = src.alt;
+    img.style.opacity = 0;
+    img.onload = () => { img.style.opacity = 1; };
+    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    if (img.complete) img.style.opacity = 1;
+    cap.textContent = items[i].dataset.cap || '';
     count.textContent = (i + 1) + ' / ' + items.length;
+    const nx = new Image(); nx.src = items[(i + 1) % items.length].querySelector('img').src;
   };
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = '▶'; play.setAttribute('aria-label', 'Play slideshow'); };
+  const start = () => { stop(); play.textContent = '❚❚'; play.setAttribute('aria-label', 'Pause slideshow'); timer = setInterval(() => show(i + 1), 3200); };
+  const go = n => { show(n); if (timer) start(); };
   const open = n => { lastFocus = document.activeElement; show(n); box.classList.add('show'); document.body.classList.add('lock'); box.querySelector('.lb-close').focus(); };
-  const close = () => { box.classList.remove('show'); document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); };
+  const close = () => { stop(); box.classList.remove('show'); document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); };
   items.forEach((b, n) => b.addEventListener('click', () => open(n)));
   box.querySelector('.lb-close').addEventListener('click', close);
-  box.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
-  box.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+  box.querySelector('.lb-prev').addEventListener('click', () => go(i - 1));
+  box.querySelector('.lb-next').addEventListener('click', () => go(i + 1));
+  play.addEventListener('click', () => { timer ? stop() : start(); });
   box.addEventListener('click', e => { if (e.target === box) close(); });
   document.addEventListener('keydown', e => {
     if (!box.classList.contains('show')) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(i - 1);
-    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowLeft') go(i - 1);
+    if (e.key === 'ArrowRight') go(i + 1);
+    if (e.key === ' ' && document.activeElement !== play) { e.preventDefault(); timer ? stop() : start(); }
   });
   box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
   box.addEventListener('touchend', e => {
     if (startX === null) return;
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    if (Math.abs(dx) > 50) go(dx < 0 ? i + 1 : i - 1);
     startX = null;
   });
 })();
